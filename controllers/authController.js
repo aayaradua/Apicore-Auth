@@ -3,17 +3,15 @@ import jwt from "jsonwebtoken";
 import { validationResult } from "express-validator";
 import { v4 as uuidv4 } from "uuid";
 import crypto from "crypto";
-import path from "path";
-import fs from "fs";
 import { userModel } from "../models/userModel.js";
-import { tokenModel } from "../models/tokenModel.js";
+import { tokenModel } from "../models/tokenModel.js"
 import logger from "../utilis/logger.js";
-import sendEmail from "../utilis/sendEmail.js";
+import { sendgrid } from "../utilis/sendEmail.js";
 import path from "path";
 import fs from "fs";
 
-const privateKeys = fs.readFileSync(path.join("keys", "private.key"), "utf8");
-const publicKeys = fs.readFileSync(path.join("keys", "public.key"), "utf8");
+const privateKey = fs.readFileSync(path.join("keys", "private.key"), "utf8");
+const publicKey = fs.readFileSync(path.join("keys", "public.key"), "utf8");
 
 export const registerUser = async (req, res) => {
     const errors = validationResult(req);

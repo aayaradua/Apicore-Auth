@@ -27,7 +27,7 @@ export const registerLimiter = rateLimit({
   }
 });
 
-export const loginLimiter = rateLimit({
+export const LoginLimiter = rateLimit({
   ...defaultOptions,
   windowMs: ONE_HOUR,
   max: 3,
